@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>F1 2024 Races</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #1a1a1a; color: white; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #333; }
+        th { color: #e8002d; }
+        a { color: #e8002d; }
+    </style>
+</head>
+<body>
+    <h1>🏁 F1 2024 Race Calendar</h1>
+    <a href="/">← Back to Drivers</a>
+    <br><br>
+    <table>
+        <tr>
+            <th>Race</th>
+            <th>Location</th>
+            <th>Country</th>
+            <th>Date</th>
+        </tr>
+        {% for race in races %}
+        <tr>
+            <td>{{ race[1] }}</td>
+            <td>{{ race[2] }}</td>
+            <td>{{ race[4] }}</td>
+            <td>{{ race[3][:10] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

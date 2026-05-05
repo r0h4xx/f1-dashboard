@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+    <head>
+        <title> F1 2024 Standings</title>
+        <style>
+            body { font-family: Arial; padding: 20px; background: #1a1a1a; color: white; }
+            table{ width: 100%; border-collapse: collapse; }
+            th, td { padding: 10px; text-align: left; border-bottom: 1px solid #333; }
+            th { color:#e8002d; }
+
+
+        </style>
+
+    
+    </head>
+    
+    <a href="/races">View Race Calendar →</a> | 
+    <a href="/points">Championship Points →</a>
+    <body>
+        <h1> F1 2024 Driver Standings </h1>
+        <table>
+            <tr>
+    <th>#</th>
+    <th></th>
+    <th>Driver</th>
+    <th>Team</th>
+    <th>Country</th>
+</tr>
+{% for row in standings %}
+<tr>
+    <td>{{ row[0] }}</td>
+    <td>
+
+    {% if row[4] %}
+        <img src="{{ row[4] }}" style="height:50px; border-radius:50%;">
+    {% else %}
+        <div style="height:50px; width:50px; border-radius:50%; background:#333; display:flex; align-items:center; justify-content:center; color:#666;">?</div>
+    {% endif %} </td>
+    <td>{{ row[1] }}</td>
+    <td>{{ row[2] }}</td>
+    <td>{{ row[3] }}</td>
+    <td>
+    
+</td>
+</tr>
+{% endfor %}
+
+        </table>
+
+
+    </body>
+</html>
