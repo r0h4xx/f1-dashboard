@@ -2,12 +2,11 @@ import requests
 import sqlite3
 import os
 
-# --- Fetch data from OpenF1 ---
 url = "https://api.openf1.org/v1/drivers?session_key=9158"
 response = requests.get(url)
 drivers = response.json()
 
-# --- Set up database ---
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "f1.db")
 
@@ -40,13 +39,13 @@ for driver in drivers:
 
 conn.commit()
 
-# --- Confirm it worked ---
+
 cursor.execute("SELECT * FROM drivers ORDER BY team_name")
 rows = cursor.fetchall()
 for row in rows:
     print(row)
 
-print("\n✅ Done! Database saved.")
+print("\n database saved.")
 
 
 # 2024 race results
